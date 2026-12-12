@@ -75,7 +75,7 @@ The [Pages workflow](.github/workflows/pages.yml) publishes the static site on p
 
 The setup, done once:
 
-1. Add a TMDB API read access token as the repository Actions secret `TMDB_READ_TOKEN`.
+1. Add a TMDB API read access token as the `TMDB_READ_TOKEN` secret in the `actions` environment.
 2. In **Settings → Pages**, set the source to **GitHub Actions** and keep `digalo.gtfunes.com` as the custom domain.
 3. At the DNS provider of `gtfunes.com`: a `CNAME` record with the name `digalo` and the value `gtfunes.github.io`.
 4. When GitHub has issued the certificate, turn on **Enforce HTTPS** in **Settings → Pages**.
