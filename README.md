@@ -40,7 +40,7 @@ The interface text is in Spanish (Argentina).
 
 The difficulty lists in `movies.json` use the titles familiar in Argentina and Latin America, such as "Mi pobre angelito". The published site also offers **Estrenos recientes** in the same picker. **Todas** includes those titles.
 
-Each deploy generates up to 30 popular releases from the last 90 days in Argentina using TMDB. It requests Argentine Spanish titles and filters out duplicates. The generated list ships in `movies.json` and uses the existing offline cache.
+Each deploy generates up to 30 popular releases from the last 90 days in Argentina using TMDB. It requests Argentine Spanish titles. A release can also appear in a difficulty list, and **Todas** counts it once. The generated list ships in `movies.json` and uses the existing offline cache.
 
 ```json
 {
@@ -54,7 +54,7 @@ Each deploy generates up to 30 popular releases from the last 90 days in Argenti
 
 - `id`: a short name that does not change. The app saves it to remember the picked level.
 - `name`: the text in the **Dificultad** picker. The app adds «Todas» after the levels.
-- `movies`: the titles of the level. A title must be in one level only.
+- `movies`: the titles of the level. Keep each title in one curated difficulty level.
 - To add, move or remove a movie, edit the file. To add a level, add an object: the picker shows it with no code change.
 - The saved game keeps the titles that came out, so an edit of the list does not break a game in progress.
 

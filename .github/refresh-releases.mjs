@@ -15,7 +15,10 @@ const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 catalog.levels = catalog.levels.filter(({ id }) => id !== recentId);
 const titleKey = (title) => title.normalize('NFD').replace(/\p{M}/gu, '')
   .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const seen = new Set(catalog.levels.flatMap(({ movies }) => movies.map(titleKey)));
+const baseTitles = new Map(
+  catalog.levels.flatMap(({ movies }) => movies.map((title) => [titleKey(title), title])),
+);
+const seen = new Set();
 const movies = [];
 
 const url = new URL('https://api.themoviedb.org/3/discover/movie');
@@ -46,7 +49,7 @@ for (let page = 1; page <= 5 && movies.length < maxTitles; page++) {
     const key = titleKey(title);
     if (!key || seen.has(key)) continue;
     seen.add(key);
-    movies.push(title.trim());
+    movies.push(baseTitles.get(key) ?? title.trim());
     if (movies.length === maxTitles) break;
   }
   if (page >= totalPages) break;
