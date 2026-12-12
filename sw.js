@@ -1,7 +1,7 @@
 // Offline fallback for the app shell. Network first, so a new deploy shows up on the next load;
 // the cache only answers when the network is down or too slow (weak signal at the party).
 const CACHE_PREFIX = 'digalo-v';
-const CACHE = CACHE_PREFIX + '1';
+const CACHE = CACHE_PREFIX + '2';
 const NETWORK_TIMEOUT_MS = 3000;
 const ASSETS = [
   './',
@@ -12,6 +12,7 @@ const ASSETS = [
   'manifest.webmanifest',
   'movies.json',
   'icons/icon.svg',
+  'icons/tmdb.svg',
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png',

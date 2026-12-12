@@ -88,7 +88,7 @@ function syncFromStorage() {
 // The movies of the picked level, or of every level.
 function levelMovies() {
   const picked = levels.filter((level) => state.level === ALL_LEVELS || level.id === state.level);
-  return picked.flatMap((level) => level.movies);
+  return [...new Set(picked.flatMap((level) => level.movies))];
 }
 
 function remaining() {

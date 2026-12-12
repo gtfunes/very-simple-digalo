@@ -34,11 +34,13 @@ The interface text is in Spanish (Argentina).
 | `icons/`               | `icon.svg` (source and favicon) and the PNG sizes made from it.         |
 | `.nojekyll`            | Tells GitHub Pages to serve the files as they are, without Jekyll.      |
 | `CNAME`                | The custom domain of the GitHub Pages site (`digalo.gtfunes.com`).      |
-| `.github/`             | `check.mjs` and the GitHub Action that runs it on each push (see [Deploy](#deploy)). |
+| `.github/`             | Checks, recent release generation, and GitHub Pages deployment.         |
 
 ## Movies
 
-The titles are a hand-written list in `movies.json`. They do not come from IMDb or another service: the site is static and must work offline. The titles are the ones used in Argentina and Latin America ("Mi pobre angelito", not "Home Alone").
+The difficulty lists in `movies.json` use the titles familiar in Argentina and Latin America, such as "Mi pobre angelito". The published site also offers **Estrenos recientes** in the same picker. **Todas** includes those titles.
+
+Each deploy generates up to 30 popular releases from the last 90 days in Argentina using TMDB. It requests Argentine Spanish titles. A release can also appear in a difficulty list, and **Todas** counts it once. The generated list ships in `movies.json` and uses the existing offline cache.
 
 ```json
 {
@@ -52,7 +54,7 @@ The titles are a hand-written list in `movies.json`. They do not come from IMDb 
 
 - `id`: a short name that does not change. The app saves it to remember the picked level.
 - `name`: the text in the **Dificultad** picker. The app adds «Todas» after the levels.
-- `movies`: the titles of the level. A title must be in one level only.
+- `movies`: the titles of the level. Keep each title in one curated difficulty level.
 - To add, move or remove a movie, edit the file. To add a level, add an object: the picker shows it with no code change.
 - The saved game keeps the titles that came out, so an edit of the list does not break a game in progress.
 
@@ -69,14 +71,19 @@ Then open <http://localhost:5173>.
 
 ## Deploy
 
-The site is made for GitHub Pages, served from the `main` branch. There is no build step: each push to `main` publishes the site in about a minute.
+The [Pages workflow](.github/workflows/pages.yml) publishes the static site on pushes to `main`, every Monday at 07:23 UTC, and on manual runs from `main`. If TMDB fails, the current deployment stays live.
 
 The setup, done once:
 
-1. **Settings → Pages**: source **Deploy from a branch**, branch `main`, folder `/ (root)`.
-2. Custom domain `digalo.gtfunes.com`. GitHub keeps it in the `CNAME` file, so do not delete that file.
+1. Add a TMDB API read access token as the `TMDB_READ_TOKEN` secret in the `actions` environment.
+2. In **Settings → Pages**, set the source to **GitHub Actions** and keep `digalo.gtfunes.com` as the custom domain.
 3. At the DNS provider of `gtfunes.com`: a `CNAME` record with the name `digalo` and the value `gtfunes.github.io`.
 4. When GitHub has issued the certificate, turn on **Enforce HTTPS** in **Settings → Pages**.
+5. Run **Deploy Digalo** from the **Actions** tab to publish the first list.
+
+GitHub can pause scheduled workflows in public repositories after 60 days without repository activity. Re-enable the workflow from the **Actions** tab if needed.
+
+The [TMDB logo](https://commons.wikimedia.org/wiki/File:Tmdb.new.logo.svg) is by Travis Bell and is included unmodified under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 - To use another address, change `CNAME` and the `canonical` and `og:` URLs in `index.html`.
 - Pages caches each file for 10 minutes (`max-age=600`), so a phone can show the old version for up to 10 minutes after a deploy.
